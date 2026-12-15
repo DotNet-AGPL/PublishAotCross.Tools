@@ -103,3 +103,9 @@ dotnet publish -r linux-x64 /p:PublishAot=true
 
 Notes: `N/A` means it might work but not tested. macOS host/target are not tested yet.
 
+
+## 交流
+
+扫码加微信（添加时请备注 PublishAotCross.Tools）：
+
+<img src="docs/images/wechat-xh.png" alt="微信二维码" width="240" />
