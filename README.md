@@ -18,6 +18,22 @@ The xwin implemetation is based on [Windows10CE's project](https://github.com/Wi
 
 ## Usage
 
+### Lazy restore (optional)
+
+This package pulls the full cross toolchain (LLD, Zig for every RID, the macOS SDK and the XWin store). If your project only enables Native AOT at publish time, make the reference conditional so a normal `dotnet restore` does not download the toolchain:
+
+```xml
+<ItemGroup Condition="'$(PublishAot)' == 'true'">
+  <PackageReference Include="PublishAotCross.Tools" Version="1.0.3.14" PrivateAssets="all" />
+</ItemGroup>
+```
+
+Notes:
+
+- The condition is evaluated during restore. `dotnet publish` runs an implicit restore, so it works without extra flags.
+- If CI splits `dotnet restore` and `dotnet publish --no-restore`, pass `-p:PublishAot=true` to the restore step as well.
+- `PrivateAssets="all"` suits executable projects; drop it if the AOT targets must flow to referencing projects.
+
 ### Typical Cross build
 
 #### Zig
